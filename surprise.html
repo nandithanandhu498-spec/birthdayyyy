@@ -1,0 +1,635 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Happy Birthday ❤️</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:'Poppins',sans-serif;
+}
+
+body{
+
+background:linear-gradient(135deg,#ffb6d5,#ffd6e8,#e8d8ff);
+
+min-height:100vh;
+
+display:flex;
+
+justify-content:center;
+
+align-items:center;
+
+padding:20px;
+
+overflow-x:hidden;
+
+position:relative;
+
+}
+
+/* Floating Hearts */
+
+.background::before{
+
+content:"💖 💕 🌸 ✨ 🎈 🎉 ❤️";
+
+position:fixed;
+
+top:100%;
+
+left:0;
+
+width:100%;
+
+font-size:35px;
+
+opacity:.25;
+
+animation:float 18s linear infinite;
+
+pointer-events:none;
+
+}
+
+@keyframes float{
+
+from{
+transform:translateY(0);
+}
+
+to{
+transform:translateY(-140vh);
+}
+
+}
+
+/* Card */
+
+.card{
+
+width:100%;
+
+max-width:720px;
+
+background:rgba(255,255,255,.18);
+
+backdrop-filter:blur(18px);
+
+border-radius:25px;
+
+padding:35px;
+
+text-align:center;
+
+box-shadow:0 15px 40px rgba(0,0,0,.2);
+
+border:1px solid rgba(255,255,255,.3);
+
+}
+
+/* Heading */
+
+h1{
+
+color:white;
+
+font-size:48px;
+
+margin-bottom:10px;
+
+}
+
+.subtitle{
+
+color:white;
+
+font-size:20px;
+
+margin-bottom:25px;
+
+}
+
+/* Image */
+
+
+img{
+
+width:280px;
+height:auto;
+display:block;
+margin:20px auto;
+background:transparent;
+border-radius:0;
+border:none;
+
+filter:drop-shadow(0 10px 20px rgba(0,0,0,0.25));
+
+
+}
+
+
+/* Message */
+
+#message{
+
+color:white;
+
+font-size:20px;
+
+line-height:1.8;
+
+min-height:220px;
+
+white-space:pre-wrap;
+
+margin-bottom:20px;
+
+}
+
+/* Buttons */
+
+.buttons{
+
+display:flex;
+
+justify-content:center;
+
+gap:15px;
+
+flex-wrap:wrap;
+
+}
+
+.buttons button{
+
+padding:14px 28px;
+
+border:none;
+
+border-radius:12px;
+
+background:#ff2d73;
+
+color:white;
+
+font-size:17px;
+
+cursor:pointer;
+
+transition:.3s;
+
+}
+
+.buttons button:hover{
+
+transform:translateY(-4px);
+
+box-shadow:0 12px 20px rgba(255,45,115,.3);
+
+}
+
+/* Extra */
+
+#extra{
+
+margin-top:25px;
+
+color:white;
+
+font-size:20px;
+
+line-height:1.8;
+
+}
+
+/* Popup */
+
+#popup{
+
+position:fixed;
+
+top:0;
+left:0;
+
+width:100%;
+height:100%;
+
+display:none;
+
+justify-content:center;
+
+align-items:center;
+
+background:rgba(0,0,0,.55);
+
+z-index:999;
+
+}
+
+.popup-card{
+
+width:90%;
+
+max-width:550px;
+
+background:white;
+
+padding:35px;
+
+border-radius:20px;
+
+position:relative;
+
+text-align:center;
+
+animation:pop .4s;
+
+}
+
+.popup-card h2{
+
+color:#ff2d73;
+
+margin-bottom:20px;
+
+}
+
+.popup-card p{
+
+font-size:20px;
+
+line-height:1.8;
+
+color:#555;
+
+}
+
+.close{
+
+position:absolute;
+
+top:15px;
+
+right:20px;
+
+background:none;
+
+border:none;
+
+font-size:28px;
+
+cursor:pointer;
+
+color:#ff2d73;
+
+}
+
+@keyframes pop{
+
+from{
+
+transform:scale(.7);
+
+opacity:0;
+
+}
+
+to{
+
+transform:scale(1);
+
+opacity:1;
+
+}
+
+}
+
+/* Mobile */
+
+@media(max-width:600px){
+
+h1{
+
+font-size:34px;
+justify-content:center;
+
+}
+
+.subtitle{
+
+font-size:18px;
+
+}
+
+#message{
+
+font-size:17px;
+
+}
+
+.buttons button{
+
+width:100%;
+
+}
+
+}
+.memory-gallery{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(130px,1fr));
+
+gap:15px;
+
+margin:25px 0;
+
+}
+
+.memory-gallery img{
+
+width:100%;
+
+height:180px;
+
+object-fit:cover;
+
+border-radius:15px;
+
+border:4px solid white;
+
+box-shadow:0 8px 20px rgba(0,0,0,.2);
+
+transition:.3s;
+
+cursor:pointer;
+
+}
+
+.memory-gallery img:hover{
+
+transform:scale(1.05);
+
+}
+
+</style>
+
+</head>
+
+<body>
+<audio id="bgMusic" loop>
+    <source src="music/birthday.mp3" type="audio/mpeg">
+</audio>
+<div class="background"></div>
+
+<div class="card">
+
+<h1>🎉 HAPPY BIRTHDAY AMMUKUTTYYY ❤️</h1>
+
+<p class="subtitle">
+A little surprise made with lots of love 💖
+</p>
+
+<img src="images/ammu.png" alt="Birthday Photo">
+
+<div id="message"></div>
+
+<div class="buttons">
+
+<button onclick="startWish()">
+💌 Read My Wish
+</button>
+
+<button onclick="showMemories()">
+📸 Our Memories
+</button>
+
+<button onclick="showGift()">
+🎁 Final Surprise
+</button>
+
+</div>
+
+<div id="extra"></div>
+
+</div>
+
+<!-- Popup -->
+
+<div id="popup">
+
+<div class="popup-card">
+
+<button class="close" onclick="closePopup()">
+✖
+</button>
+
+<h2>🎉 Happy Birthday 🎉</h2>
+
+<p>
+
+No matter how old we become,
+
+you'll always be my favourite sister ❤️
+
+<br><br>
+
+May all your dreams come true,
+
+and may every day bring you happiness,
+
+love, laughter and success.
+
+<br><br>
+
+🎂 Happy Birthday Once Again 🎂
+
+</p>
+
+</div>
+
+</div>
+
+<audio id="music" loop>
+
+<source src="music/birthday.mp3">
+
+</audio>
+
+<script>
+const wish =
+`19 aayi alle... 🥹 Time oke vegam poy still you are my cherya ammukutttyy🥹.
+I don't have a childhood memory without my ammmukuttyy in it.
+
+And on this day i like to tell u 'eppozhum happy aayirikkanam' and  I wish ella dreamsum achieve chyyan pattattee.
+
+Happy 19th Birthday.🫶🏻✨
+
+❤️ Love you always! ❤️`;
+
+let i = 0;
+
+function startWish() {
+
+    document.getElementById("message").innerHTML = "";
+
+    index = 0;
+
+    // Start the music
+    const music = document.getElementById("bgMusic");
+    music.play().catch(err => console.log(err));
+
+    // Start typing the message
+    typeWriter();
+
+}
+
+function typeWriter(){
+
+    if(i < wish.length){
+
+        document.getElementById("message").innerHTML += wish.charAt(i);
+
+        i++;
+
+        setTimeout(typeWriter,35);
+
+    }
+
+}
+
+function showMemories() {
+
+    document.getElementById("extra").innerHTML = `
+
+    <h2>📸 Our Beautiful Memories ❤️</h2>
+
+    <div class="memory-gallery">
+
+        <img src="images/1.jpg">
+        <img src="images/2.jpg">
+        <img src="images/3.jpg">
+
+        <img src="images/4.jpg">
+       
+
+    </div>
+
+    <p class="memory-text">
+
+    Every picture tells a story...
+
+    From our childhood adventures to all the wonderful moments we've shared together,
+
+    these memories will always have a special place in my heart.
+
+    ❤️ Happy Birthday ❤️
+
+    </p>
+
+    `;
+
+}
+
+function showGift(){
+
+    document.getElementById("extra").innerHTML = `
+
+    <h2>🎁 One Last Surprise ❤️</h2>
+
+    <br>
+
+    <p>
+
+    Thank you for always being there.
+
+    I hope your life is filled with happiness,
+
+    success,
+
+    love,
+
+    laughter,
+
+    and endless beautiful memories.
+
+    🌸 Happy Birthday 🌸
+
+    ❤️ Love You Forever ❤️
+
+    </p>
+
+    `;
+
+    createConfetti();
+
+    document.getElementById("popup").style.display = "flex";
+
+}
+
+function closePopup(){
+
+    document.getElementById("popup").style.display = "none";
+
+}
+
+function createConfetti(){
+
+    for(let j=0;j<120;j++){
+
+        const c = document.createElement("div");
+
+        c.innerHTML = ["🎊","✨","🎉","💖","🌸"][Math.floor(Math.random()*5)];
+
+        c.style.position = "fixed";
+
+        c.style.left = Math.random()*100+"vw";
+
+        c.style.top = "-20px";
+
+        c.style.fontSize = "28px";
+
+        c.style.zIndex = "9999";
+
+        c.style.pointerEvents = "none";
+
+        c.style.transition = "transform 5s linear";
+
+        document.body.appendChild(c);
+
+        setTimeout(()=>{
+
+            c.style.transform = "translateY(110vh) rotate(720deg)";
+
+            c.style.opacity = "0";
+
+        },50);
+
+        setTimeout(()=>{
+
+            c.remove();
+
+        },5000);
+
+    }
+
+}
+</script>
+<audio id="bgMusic" loop>
+    <source src="music/birthday.mp3" type="audio/mpeg">
+</audio>
+</body>
+</html>

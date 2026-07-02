@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+
+<meta charset="UTF-8">
+
+<meta name="viewport"
+content="width=device-width, initial-scale=1.0">
+
+<title>Birthday Puzzle</title>
+
+<link rel="stylesheet" href="css/puzzle.css">
+
+<link rel="preconnect"
+href="https://fonts.googleapis.com">
+
+<link rel="preconnect"
+href="https://fonts.gstatic.com"
+crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap"
+rel="stylesheet">
+
+</head>
+
+<body>
+    <audio id="bgMusic" loop>
+    <source src="music/birthday.mp3" type="audio/mpeg">
+</audio>
+
+<div class="background">
+
+<div class="stars"></div>
+
+<div class="hearts"></div>
+
+</div>
+
+<header>
+
+<h1>🧩 Birthday Puzzle</h1>
+
+<div class="info">
+
+<div class="box">
+
+❤️ Progress
+
+<span id="progress">
+
+0 / 16
+
+</span>
+
+</div>
+
+<div class="box">
+
+⏱ Time
+
+<span id="timer">
+
+00:00
+
+</span>
+
+</div>
+
+</div>
+
+</header>
+
+<main>
+
+<div class="game">
+
+<div id="board">
+
+<!-- Puzzle Board -->
+
+</div>
+
+<div id="pieces">
+
+<!-- Puzzle Pieces -->
+
+</div>
+
+</div>
+
+</main>
+
+<div id="success">
+
+<div class="popup">
+
+<h2>
+
+🎉 Congratulations 🎉
+
+</h2>
+
+<p>
+
+You solved the puzzle!
+
+❤️
+
+</p>
+
+<button onclick="nextPage()">Continue 🎁</button>
+</div>
+
+</div>
+
+<script src="js/puzzle.js"></script>
+<audio id="bgMusic" loop>
+    <source src="music/birthday.mp3" type="audio/mpeg">
+</audio>
+</body>
+
+</html>
